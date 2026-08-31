@@ -9,19 +9,19 @@
     rewardTarget: 500,
     filter: 'all',
     history: [
-      {icon:'✂', title:'Haircut', date:'May 24, 2026', amount:120},
-      {icon:'⌁', title:'Beard Trim', date:'May 24, 2026', amount:80},
-      {icon:'●', title:'Premium Pomade', date:'May 20, 2026', amount:-400},
-      {icon:'%', title:'10% Off Discount', date:'May 15, 2026', amount:-200},
-      {icon:'✂', title:'Haircut', date:'May 10, 2026', amount:120}
+      {icon:'✂', title:'Стрижка', date:'24 мая 2026', amount:120},
+      {icon:'⌁', title:'Оформление бороды', date:'24 мая 2026', amount:80},
+      {icon:'●', title:'Премиальная помада', date:'20 мая 2026', amount:-400},
+      {icon:'%', title:'Скидка 10%', date:'15 мая 2026', amount:-200},
+      {icon:'✂', title:'Стрижка', date:'10 мая 2026', amount:120}
     ]
   };
 
   const rewards = [
-    {category:'services', icon:'✂', title:'Free Haircut', desc:'Classic haircut on us.', cost:500},
-    {category:'services', icon:'⌁', title:'Beard Trim', desc:'Beard trim & shape.', cost:300},
-    {category:'discounts', icon:'%', title:'10% Off', desc:'10% off your next service.', cost:200},
-    {category:'services', icon:'●', title:'Premium Pomade', desc:'High hold, matte finish.', cost:400}
+    {category:'services', icon:'✂', title:'Бесплатная стрижка', desc:'Классическая стрижка за бонусы.', cost:500},
+    {category:'services', icon:'⌁', title:'Оформление бороды', desc:'Коррекция формы и оформление бороды.', cost:300},
+    {category:'discounts', icon:'%', title:'Скидка 10%', desc:'Скидка 10% на следующую услугу.', cost:200},
+    {category:'services', icon:'●', title:'Премиальная помада', desc:'Сильная фиксация и матовый эффект.', cost:400}
   ];
 
   const screens = $$('.screen');
@@ -64,12 +64,12 @@
 
       const info = document.createElement('div');
       info.className = 'reward-info';
-      info.innerHTML = `<strong>${r.title}</strong><p>${r.desc}</p><span class="reward-cost">${r.cost} POINTS</span>`;
+      info.innerHTML = `<strong>${r.title}</strong><p>${r.desc}</p><span class="reward-cost">${r.cost} БОНУСОВ</span>`;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'redeem-btn';
-      btn.textContent = state.balance >= r.cost ? 'Redeem' : 'Locked';
+      btn.textContent = state.balance >= r.cost ? 'Получить' : 'Недоступно';
       btn.disabled = state.balance < r.cost;
       btn.addEventListener('click', () => redeem(r));
 
@@ -84,11 +84,11 @@
     state.history.unshift({
       icon: reward.icon,
       title: reward.title,
-      date: 'Just now',
+      date: 'Только что',
       amount: -reward.cost
     });
     renderAll();
-    toast(`${reward.title} activated`);
+    toast(`Награда «${reward.title}» активирована`);
   }
 
   function renderHistory(){
@@ -138,7 +138,7 @@
   const modalEyebrow = $('#modalEyebrow');
   const modalAction = $('#modalAction');
 
-  function showModal({eyebrow='info', title, text, action='Got it', onAction}){
+  function showModal({eyebrow='информация', title, text, action='Понятно', onAction}){
     modalEyebrow.textContent = eyebrow;
     modalTitle.textContent = title;
     modalText.textContent = text;
@@ -163,36 +163,36 @@
   $('#modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
 
-  $('#notifyBtn').addEventListener('click', () => toast('No new notifications'));
+  $('#notifyBtn').addEventListener('click', () => toast('Новых уведомлений нет'));
 
   $('#bookBtn').addEventListener('click', () => {
     showModal({
-      eyebrow:'booking',
-      title:'Book your visit',
-      text:'This demo can open a barber and time selection flow. The button is wired and ready for integration with a real booking API.',
-      action:'Simulate booking',
+      eyebrow:'запись',
+      title:'Записаться в барбершоп',
+      text:'Здесь можно открыть выбор барбера, услуги, даты и времени. Кнопка уже работает в демо и готова к подключению реальной системы записи.',
+      action:'Демо-запись',
       onAction: () => {
         state.balance += 120;
-        state.history.unshift({icon:'✂', title:'Demo visit', date:'Just now', amount:120});
+        state.history.unshift({icon:'✂', title:'Демо-визит', date:'Только что', amount:120});
         renderAll();
-        toast('+120 points added');
+        toast('+120 бонусов начислено');
       }
     });
   });
 
   $('#earnInfoBtn').addEventListener('click', () => {
     showModal({
-      eyebrow:'bonus rules',
-      title:'How to earn points',
-      text:'Earn points for paid services, selected products and club activities. In this demo, booking a simulated visit adds 120 points.'
+      eyebrow:'правила бонусов',
+      title:'Как получать бонусы',
+      text:'Получайте бонусы за оплаченные услуги, отдельные товары и участие в программе лояльности. В демо-режиме запись на визит начисляет 120 бонусов.'
     });
   });
 
   $('#profileBtn').addEventListener('click', () => {
     showModal({
-      eyebrow:'profile',
-      title:'John Doe',
-      text:'Silver member · Member ID BRC-7X9M-P2K8. Profile editing can be connected later.'
+      eyebrow:'профиль',
+      title:'Иван Иванов',
+      text:'Серебряный уровень · Номер участника BRC-7X9M-P2K8. Редактирование профиля можно подключить позже.'
     });
   });
 

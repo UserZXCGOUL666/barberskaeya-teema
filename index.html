@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#f5f5f3" />
-  <title>Wanted Barber — Bonus</title>
+  <title>Барбершоп — Бонусная система</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,23 +30,23 @@
         <!-- HOME -->
         <section class="screen active" data-screen="home">
           <div class="hero-copy">
-            <p class="eyebrow">welcome back</p>
+            <p class="eyebrow">с возвращением</p>
             <div class="name-row">
               <div>
-                <h1>John</h1>
-                <p class="muted">Look sharp. Earn more.</p>
+                <h1>Иван</h1>
+                <p class="muted">Выгляди стильно. Получай больше.</p>
               </div>
               <span class="tier-pill">
-                <span class="diamond">◇</span> silver
+                <span class="diamond">◇</span> серебро
               </span>
             </div>
           </div>
 
           <article class="balance-card">
             <div class="balance-content">
-              <p>your bonus balance</p>
+              <p>ваш бонусный баланс</p>
               <strong id="balanceHome">320</strong>
-              <span>points</span>
+              <span>бонусов</span>
             </div>
             <img src="assets/logo.png" alt="" class="balance-watermark" aria-hidden="true" />
           </article>
@@ -56,32 +56,32 @@
               <span class="quick-icon">
                 <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5A2.5 2.5 0 1 1 10 4.5C10 6 12 7 12 7Zm0 0h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7Z"/></svg>
               </span>
-              <span>Rewards</span>
+              <span>Награды</span>
             </button>
             <button class="quick-action" data-go="card">
               <span class="quick-icon">
                 <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
               </span>
-              <span>My Card</span>
+              <span>Моя карта</span>
             </button>
             <button class="quick-action" data-go="history">
               <span class="quick-icon">
                 <svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M3.5 12a8.5 8.5 0 1 0 2.1-5.6L3 9M3 4v5h5"/></svg>
               </span>
-              <span>History</span>
+              <span>История</span>
             </button>
             <button class="quick-action" id="bookBtn">
               <span class="quick-icon">
                 <svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4M16 3v4M4 10h16"/></svg>
               </span>
-              <span>Book</span>
+              <span>Записаться</span>
             </button>
           </div>
 
           <article class="reward-progress-card">
             <div class="progress-copy">
-              <p class="eyebrow">next reward</p>
-              <strong><span id="pointsToGo">180</span> points to go</strong>
+              <p class="eyebrow">следующая награда</p>
+              <strong><span id="pointsToGo">180</span> бонусов осталось</strong>
               <div class="progress-line">
                 <div class="progress-fill" id="progressFill"></div>
                 <span class="progress-knob" id="progressKnob"></span>
@@ -94,22 +94,22 @@
           </article>
 
           <button class="wide-cta" id="earnInfoBtn">
-            <span>How to Earn Points</span><span>›</span>
+            <span>Как получать бонусы</span><span>›</span>
           </button>
         </section>
 
         <!-- REWARDS -->
         <section class="screen" data-screen="rewards">
           <div class="screen-heading">
-            <p class="eyebrow">bonus catalog</p>
-            <h2>Rewards</h2>
-            <p class="muted">Spend points on services and perks.</p>
+            <p class="eyebrow">каталог бонусов</p>
+            <h2>Награды</h2>
+            <p class="muted">Обменивайте бонусы на услуги и привилегии.</p>
           </div>
 
           <div class="segmented" role="tablist" aria-label="Категории наград">
-            <button class="seg active" data-filter="all">All</button>
-            <button class="seg" data-filter="services">Services</button>
-            <button class="seg" data-filter="discounts">Discounts</button>
+            <button class="seg active" data-filter="all">Все</button>
+            <button class="seg" data-filter="services">Услуги</button>
+            <button class="seg" data-filter="discounts">Скидки</button>
           </div>
 
           <div class="reward-list" id="rewardList"></div>
@@ -118,45 +118,45 @@
         <!-- CARD -->
         <section class="screen" data-screen="card">
           <div class="screen-heading centered">
-            <p class="eyebrow">member pass</p>
-            <h2>Bonus Card</h2>
-            <p class="muted">Show this card at the barbershop.</p>
+            <p class="eyebrow">карта участника</p>
+            <h2>Бонусная карта</h2>
+            <p class="muted">Покажите эту карту администратору.</p>
           </div>
 
           <article class="member-card">
             <img class="member-logo" src="assets/logo.png" alt="Логотип" />
-            <h3>JOHN DOE</h3>
-            <p>◆ SILVER MEMBER ◆</p>
+            <h3>ИВАН ИВАНОВ</h3>
+            <p>◆ СЕРЕБРЯНЫЙ УРОВЕНЬ ◆</p>
 
             <div class="qr" aria-label="Демо QR-код" id="qr"></div>
 
-            <span class="member-label">member id</span>
+            <span class="member-label">номер участника</span>
             <strong class="member-id">BRC-7X9M-P2K8</strong>
             <div class="member-separator"></div>
-            <span class="member-label">bonus balance</span>
+            <span class="member-label">бонусный баланс</span>
             <strong class="member-balance" id="balanceCard">320</strong>
-            <span class="member-label">points</span>
+            <span class="member-label">бонусов</span>
           </article>
 
-          <p class="scan-hint">ⓘ Scan at the barbershop to earn points.</p>
+          <p class="scan-hint">ⓘ Покажите карту в барбершопе, чтобы получить бонусы.</p>
         </section>
 
         <!-- HISTORY -->
         <section class="screen" data-screen="history">
           <div class="screen-heading">
-            <p class="eyebrow">activity</p>
-            <h2>History</h2>
-            <p class="muted">Your points activity and upcoming perks.</p>
+            <p class="eyebrow">активность</p>
+            <h2>История</h2>
+            <p class="muted">Начисления, списания и будущие привилегии.</p>
           </div>
 
           <div class="history-list" id="historyList"></div>
 
           <article class="next-perk">
-            <p class="eyebrow">next perk</p>
+            <p class="eyebrow">следующая привилегия</p>
             <div class="next-perk-row">
               <div>
-                <strong>Silver Member Perk</strong>
-                <p>Earn more points to unlock 15% off.</p>
+                <strong>Привилегия серебряного уровня</strong>
+                <p>Накопите больше бонусов и получите скидку 15%.</p>
               </div>
               <span class="perk-gem">◇</span>
             </div>
@@ -171,23 +171,23 @@
       <nav class="bottom-nav" aria-label="Основная навигация">
         <button class="nav-item active" data-go="home">
           <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H6v-9M9 20v-6h6v6"/></svg>
-          <span>Home</span>
+          <span>Главная</span>
         </button>
         <button class="nav-item" data-go="rewards">
           <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5A2.5 2.5 0 1 1 10 4.5C10 6 12 7 12 7Zm0 0h4.5A2.5 2.5 0 1 0-2.5-2.5C14 6 12 7 12 7Z"/></svg>
-          <span>Rewards</span>
+          <span>Награды</span>
         </button>
         <button class="nav-item" data-go="card">
           <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
-          <span>Card</span>
+          <span>Карта</span>
         </button>
         <button class="nav-item" data-go="history">
           <svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M3.5 12a8.5 8.5 0 1 0 2.1-5.6L3 9M3 4v5h5"/></svg>
-          <span>History</span>
+          <span>История</span>
         </button>
         <button class="nav-item" id="profileBtn">
           <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg>
-          <span>Profile</span>
+          <span>Профиль</span>
         </button>
       </nav>
     </section>
@@ -196,10 +196,10 @@
   <div class="modal-backdrop" id="modalBackdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-      <p class="eyebrow" id="modalEyebrow">info</p>
-      <h3 id="modalTitle">Title</h3>
-      <p id="modalText">Text</p>
-      <button class="modal-primary" id="modalAction">OK</button>
+      <p class="eyebrow" id="modalEyebrow">информация</p>
+      <h3 id="modalTitle">Информация</h3>
+      <p id="modalText">Текст</p>
+      <button class="modal-primary" id="modalAction">Понятно</button>
     </div>
   </div>
 
